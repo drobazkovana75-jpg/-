@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a0026, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+}
+
+#cover {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+#cover button {
+    padding: 15px 40px;
+    font-size: 18px;
+    background: transparent;
+    border: 2px solid #ff00ff;
+    color: #ff00ff;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff00ff;
+    transition: 0.4s;
+}
+
+#cover button:hover {
+    background: #ff00ff;
+    color: white;
+    box-shadow: 0 0 40px #ff00ff;
+}
+
+.galaxy-container {
+    display: none; /* Галактика з'явиться після натискання */
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart {
+    font-size: 60px;
+    animation: heartbeat 2s infinite;
+    text-shadow: 0 0 30px #ff0055;
+}
+
+.orbit {
+    position: absolute;
+    width: 0;
+    height: 0;
+    animation: rotate 25s linear infinite;
+}
+
+.text {
+    position: absolute;
+    font-size: 14px;
+    color: #ffd1dc;
+    text-shadow: 0 0 10px #ff00ff;
+    white-space: nowrap;
+    animation: blink 3s infinite;
+    transform: rotate(calc(var(--i) * 45deg)) translateY(-180px);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+#galaxy {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: red !important; /* Якщо фон стане червоним — ми знайшли галактику! */
+    z-index: 999;
+}
